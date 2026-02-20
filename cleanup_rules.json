@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "description": "Правила очистки markdown после переноса из Apple Notes.",
+  "rules": [
+    {
+      "id": "rule_000_monospaced_span_to_inline_code",
+      "enabled": true,
+      "type": "span_style_to_inline_code",
+      "description": "Конвертирует monospaced span Apple в markdown inline code, не меняя контент.",
+      "style_contains": [
+        "font-family:.AppleSystemUIFontMonospaced-Regular",
+        "font-size:12pt",
+        "<span style=\"font-family:.AppleSystemUIFontMonospaced-Regular;font-size:12pt;\">"
+      ],
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يحوّل span أحادي المسافة من Apple إلى كود Markdown مضمن دون تغيير المحتوى الداخلي.",
+        "de": "Konvertiert Apple-Monospaced-Span in Markdown-Inline-Code, ohne den Inhalt zu ändern.",
+        "en": "Converts Apple monospaced span to Markdown inline code without changing inner content.",
+        "es": "Convierte el span monoespaciado de Apple a código en línea Markdown sin cambiar el contenido.",
+        "fr": "Convertit le span monospace Apple en code inline Markdown sans modifier le contenu.",
+        "hi": "Apple के monospaced span को सामग्री बदले बिना Markdown inline code में बदलता है।",
+        "ja": "Apple の等幅 span を、内容を変更せずに Markdown のインラインコードへ変換します。",
+        "pt": "Converte o span monoespaçado da Apple em código inline Markdown sem alterar o conteúdo.",
+        "ru": "Конвертирует monospaced span Apple в markdown inline code, не меняя контент.",
+        "zh": "将 Apple 等宽 span 转换为 Markdown 行内代码，不改变内部内容。"
+      }
+    },
+    {
+      "id": "rule_000a_normalize_unicode_line_separators",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Нормализует Unicode-разделители строк в обычный перенос строки.",
+      "pattern": "[\\u2028\\u2029\\u0085]",
+      "replacement": "\n",
+      "flags": "",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يوحّد فواصل الأسطر Unicode إلى أسطر جديدة عادية.",
+        "de": "Normalisiert Unicode-Zeilentrenner zu normalen Zeilenumbrüchen.",
+        "en": "Normalizes Unicode line separators to regular newlines.",
+        "es": "Normaliza los separadores de línea Unicode a saltos de línea normales.",
+        "fr": "Normalise les séparateurs de ligne Unicode en retours à la ligne standard.",
+        "hi": "Unicode लाइन सेपरेटर को सामान्य newline में नॉर्मलाइज़ करता है।",
+        "ja": "Unicode 行区切り文字を通常の改行に正規化します。",
+        "pt": "Normaliza separadores de linha Unicode para quebras de linha normais.",
+        "ru": "Нормализует Unicode-разделители строк в обычный перенос строки.",
+        "zh": "将 Unicode 行分隔符规范化为普通换行。"
+      }
+    },
+    {
+      "id": "rule_001_remove_apple_wrappers",
+      "enabled": true,
+      "type": "unwrap_tag_if_opening_contains",
+      "description": "Удаляет Apple/SFUI style-обёртки span/p, оставляя контент.",
+      "tags": [
+        "span",
+        "p"
+      ],
+      "contains_any": [
+        "Apple",
+        "SFUI",
+        "font-size:",
+        "ZapfDingbats",
+        "class=\"external-link\""
+      ],
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يزيل أغلفة span/p بنمط Apple/SFUI مع إبقاء المحتوى الداخلي.",
+        "de": "Entfernt Apple/SFUI-Style-Wrapper span/p und behält den Inhalt.",
+        "en": "Removes Apple/SFUI styled span/p wrappers and keeps inner content.",
+        "es": "Elimina envolturas span/p con estilo Apple/SFUI y conserva el contenido interno.",
+        "fr": "Supprime les wrappers span/p stylés Apple/SFUI en conservant le contenu interne.",
+        "hi": "Apple/SFUI शैली के span/p रैपर हटाकर अंदर का कंटेंट रखता है।",
+        "ja": "Apple/SFUI スタイルの span/p ラッパーを削除し、内部コンテンツを保持します。",
+        "pt": "Remove wrappers span/p com estilo Apple/SFUI e mantém o conteúdo interno.",
+        "ru": "Удаляет Apple/SFUI style-обёртки span/p, оставляя контент.",
+        "zh": "移除 Apple/SFUI 样式的 span/p 包装标签并保留内部内容。"
+      }
+    },
+    {
+      "id": "rule_002_convert_links",
+      "enabled": true,
+      "type": "html_links_to_markdown",
+      "description": "Конвертирует HTML-ссылки в markdown [text](url).",
+      "outside_fenced": true,
+      "description_i18n": {
+        "ar": "يحوّل روابط HTML إلى صيغة Markdown [text](url).",
+        "de": "Konvertiert HTML-Links in Markdown [text](url).",
+        "en": "Converts HTML links to Markdown [text](url).",
+        "es": "Convierte enlaces HTML a Markdown [text](url).",
+        "fr": "Convertit les liens HTML en Markdown [text](url).",
+        "hi": "HTML लिंक को Markdown [text](url) में बदलता है।",
+        "ja": "HTML リンクを Markdown の [text](url) に変換します。",
+        "pt": "Converte links HTML para Markdown [text](url).",
+        "ru": "Конвертирует HTML-ссылки в markdown [text](url).",
+        "zh": "将 HTML 链接转换为 Markdown [text](url)。"
+      }
+    },
+    {
+      "id": "rule_002a_wrap_paired_html_inline",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Оборачивает короткие парные HTML-теги в markdown inline code.",
+      "pattern": "(?<!`)(<([a-zA-Z][\\w:-]*)(?:\\s[^>]*)?>[^<\\n]{0,220}</\\2>)(?!`)",
+      "replacement": "`\\1`",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يلف وسوم HTML الزوجية القصيرة ككود Markdown مضمن.",
+        "de": "Umschließt kurze gepaarte HTML-Tags als Markdown-Inline-Code.",
+        "en": "Wraps short paired HTML tags into Markdown inline code.",
+        "es": "Envuelve etiquetas HTML emparejadas cortas en código en línea Markdown.",
+        "fr": "Encadre les balises HTML appariées courtes en code inline Markdown.",
+        "hi": "छोटे paired HTML टैग को Markdown inline code में लपेटता है।",
+        "ja": "短い対応する HTML タグを Markdown のインラインコードで囲みます。",
+        "pt": "Envolve tags HTML pareadas curtas em código inline Markdown.",
+        "ru": "Оборачивает короткие парные HTML-теги в markdown inline code.",
+        "zh": "将短的成对 HTML 标签包裹为 Markdown 行内代码。"
+      }
+    },
+    {
+      "id": "rule_002b_wrap_tech_open_tags_inline",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Оборачивает технические HTML-теги в markdown inline code.",
+      "pattern": "(?<!`)(</?(?:script|style|div|form|input|button|table|thead|tbody|tr|td|th|ul|ol|li|header|footer|main|nav|section|article|aside|audio|video|source|iframe|canvas|meta|link|head|body|title|img)\\b[^>]*>)(?!`)",
+      "replacement": "`\\1`",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يلف وسوم HTML التقنية ككود Markdown مضمن.",
+        "de": "Umschließt technische HTML-Tags als Markdown-Inline-Code.",
+        "en": "Wraps technical HTML tags into Markdown inline code.",
+        "es": "Envuelve etiquetas HTML técnicas en código en línea Markdown.",
+        "fr": "Encadre les balises HTML techniques en code inline Markdown.",
+        "hi": "तकनीकी HTML टैग को Markdown inline code में लपेटता है।",
+        "ja": "技術系の HTML タグを Markdown のインラインコードで囲みます。",
+        "pt": "Envolve tags HTML técnicas em código inline Markdown.",
+        "ru": "Оборачивает технические HTML-теги в markdown inline code.",
+        "zh": "将技术类 HTML 标签包裹为 Markdown 行内代码。"
+      }
+    },
+    {
+      "id": "rule_002c_bold_line_to_h2",
+      "enabled": true,
+      "type": "bold_line_to_h2",
+      "description": "Преобразует standalone **Заголовок** в ## **Заголовок**.",
+      "outside_fenced": true,
+      "require_plain_bold": true,
+      "description_i18n": {
+        "ar": "يحوّل سطر **عنوان** مستقل إلى ## **عنوان**.",
+        "de": "Konvertiert eigenständige **Überschrift**-Zeilen in ## **Überschrift**.",
+        "en": "Converts standalone **Heading** lines to ## **Heading**.",
+        "es": "Convierte líneas independientes **Título** en ## **Título**.",
+        "fr": "Convertit une ligne autonome **Titre** en ## **Titre**.",
+        "hi": "अलग **शीर्षक** लाइन को ## **शीर्षक** में बदलता है।",
+        "ja": "独立した **見出し** 行を ## **見出し** に変換します。",
+        "pt": "Converte linhas isoladas **Título** em ## **Título**.",
+        "ru": "Преобразует standalone **Заголовок** в ## **Заголовок**.",
+        "zh": "将独立的 **标题** 行转换为 ## **标题**。"
+      }
+    },
+    {
+      "id": "rule_002d_media_wikilink_to_embed",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Добавляет ! к Obsidian wikilink с медиафайлами.",
+      "pattern": "(?<!\\!)\\[\\[([^\\]\\n]+\\.(?:png|jpg|jpeg|gif|webp|svg|bmp|mp4|mov|webm|mp3|wav|ogg|m4a|flac|aac|heic)(?:\\|[^\\]\\n]+)?)\\]\\]",
+      "replacement": "![[\\1]]",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يضيف ! إلى روابط wiki للوسائط في Obsidian.",
+        "de": "Fügt ! zu Obsidian-Wikilinks mit Mediendateien hinzu.",
+        "en": "Adds ! to Obsidian media wikilinks.",
+        "es": "Añade ! a los wikilinks de medios de Obsidian.",
+        "fr": "Ajoute ! aux wikilinks média Obsidian.",
+        "hi": "Obsidian media wikilink में ! जोड़ता है।",
+        "ja": "Obsidian のメディア wikilink に ! を追加します。",
+        "pt": "Adiciona ! aos wikilinks de mídia do Obsidian.",
+        "ru": "Добавляет ! к Obsidian wikilink с медиафайлами.",
+        "zh": "为 Obsidian 媒体 wikilink 添加 !。"
+      }
+    },
+    {
+      "id": "rule_002e_media_markdown_link_to_embed",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Добавляет ! только к локальным markdown-ссылкам на медиафайлы (не URL).",
+      "pattern": "(?<!!)\\[([^\\]\\n]*)\\]\\(((?![a-zA-Z][a-zA-Z0-9+.-]*://)[^)\\n]*\\.(?:png|jpg|jpeg|gif|webp|svg|bmp|mp4|mov|webm|mp3|wav|ogg|m4a|flac|aac|heic)(?:#[^)\\n]*)?)\\)",
+      "replacement": "![\\1](\\2)",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يضيف ! فقط إلى روابط الوسائط المحلية في Markdown (غير URL).",
+        "de": "Fügt ! nur zu lokalen Markdown-Medienlinks hinzu (keine URL).",
+        "en": "Adds ! only to local Markdown media links (non-URL).",
+        "es": "Añade ! solo a enlaces Markdown locales de medios (no URL).",
+        "fr": "Ajoute ! uniquement aux liens média Markdown locaux (non URL).",
+        "hi": "! सिर्फ लोकल Markdown media लिंक (URL नहीं) में जोड़ता है।",
+        "ja": "ローカルの Markdown メディアリンク（URL 以外）にのみ ! を追加します。",
+        "pt": "Adiciona ! apenas a links locais de mídia em Markdown (não URL).",
+        "ru": "Добавляет ! только к локальным markdown-ссылкам на медиафайлы (не URL).",
+        "zh": "仅为本地 Markdown 媒体链接（非 URL）添加 !。"
+      }
+    },
+    {
+      "id": "rule_002f_remote_media_embed_to_link",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Возвращает remote media embed к обычной ссылке: ![...](https://...) -> [...](https://...).",
+      "pattern": "!\\[([^\\]\\n]*)\\]\\(((?:https?|file)://[^)\\n]*\\.(?:png|jpg|jpeg|gif|webp|svg|bmp|mp4|mov|webm|mp3|wav|ogg|m4a|flac|aac|heic)(?:#[^)\\n]*)?)\\)",
+      "replacement": "[\\1](\\2)",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يعيد تضمينات الوسائط البعيدة إلى روابط عادية: ![...](https://...) -> [...](https://...).",
+        "de": "Wandelt Remote-Media-Embeds zurück in normale Links: ![...](https://...) -> [...](https://...).",
+        "en": "Converts remote media embeds back to normal links: ![...](https://...) -> [...](https://...).",
+        "es": "Convierte embeds remotos de medios a enlaces normales: ![...](https://...) -> [...](https://...).",
+        "fr": "Reconvertit les embeds média distants en liens normaux : ![...](https://...) -> [...](https://...).",
+        "hi": "remote media embed को सामान्य लिंक में लौटाता है: ![...](https://...) -> [...](https://...).",
+        "ja": "リモートメディア埋め込みを通常リンクに戻します: ![...](https://...) -> [...](https://...)。",
+        "pt": "Converte embeds remotos de mídia em links normais: ![...](https://...) -> [...](https://...).",
+        "ru": "Возвращает remote media embed к обычной ссылке: ![...](https://...) -> [...](https://...).",
+        "zh": "将远程媒体嵌入恢复为普通链接：![...](https://...) -> [...](https://...)。"
+      }
+    },
+    {
+      "id": "rule_003_bold_strong_to_markdown",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Конвертирует <b>/<strong> в **text**.",
+      "pattern": "<(b|strong)>([\\s\\S]*?)</\\1>",
+      "replacement": "**\\2**",
+      "flags": "is",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يحوّل وسوم <b>/<strong> إلى **text**.",
+        "de": "Konvertiert <b>/<strong>-Tags in **text**.",
+        "en": "Converts <b>/<strong> tags to **text**.",
+        "es": "Convierte etiquetas <b>/<strong> en **text**.",
+        "fr": "Convertit les balises <b>/<strong> en **text**.",
+        "hi": "<b>/<strong> टैग को **text** में बदलता है।",
+        "ja": "<b>/<strong> タグを **text** に変換します。",
+        "pt": "Converte tags <b>/<strong> em **text**.",
+        "ru": "Конвертирует <b>/<strong> в **text**.",
+        "zh": "将 <b>/<strong> 标签转换为 **text**。"
+      }
+    },
+    {
+      "id": "rule_004_italic_em_to_markdown",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Конвертирует <i>/<em> в *text*.",
+      "pattern": "<(i|em)>([\\s\\S]*?)</\\1>",
+      "replacement": "*\\2*",
+      "flags": "is",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يحوّل وسوم <i>/<em> إلى *text*.",
+        "de": "Konvertiert <i>/<em>-Tags in *text*.",
+        "en": "Converts <i>/<em> tags to *text*.",
+        "es": "Convierte etiquetas <i>/<em> en *text*.",
+        "fr": "Convertit les balises <i>/<em> en *text*.",
+        "hi": "<i>/<em> टैग को *text* में बदलता है।",
+        "ja": "<i>/<em> タグを *text* に変換します。",
+        "pt": "Converte tags <i>/<em> em *text*.",
+        "ru": "Конвертирует <i>/<em> в *text*.",
+        "zh": "将 <i>/<em> 标签转换为 *text*。"
+      }
+    },
+    {
+      "id": "rule_005_remove_u_tag",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Удаляет тег <u>, оставляя контент.",
+      "pattern": "<u>([\\s\\S]*?)</u>",
+      "replacement": "\\1",
+      "flags": "is",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يزيل وسوم <u> مع الحفاظ على المحتوى.",
+        "de": "Entfernt <u>-Tags und behält den Inhalt.",
+        "en": "Removes <u> tags while preserving content.",
+        "es": "Elimina etiquetas <u> y conserva el contenido.",
+        "fr": "Supprime les balises <u> en conservant le contenu.",
+        "hi": "<u> टैग हटाता है और सामग्री सुरक्षित रखता है।",
+        "ja": "<u> タグを削除し、内容は保持します。",
+        "pt": "Remove tags <u> mantendo o conteúdo.",
+        "ru": "Удаляет тег <u>, оставляя контент.",
+        "zh": "删除 <u> 标签并保留内容。"
+      }
+    },
+    {
+      "id": "rule_006_replace_br_entities",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Заменяет <br> и &nbsp; на markdown-эквиваленты.",
+      "pattern": "<br\\s*/?>",
+      "replacement": "\n",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يستبدل <br> بفواصل أسطر Markdown.",
+        "de": "Ersetzt <br> durch Markdown-Zeilenumbrüche.",
+        "en": "Replaces <br> with Markdown line breaks.",
+        "es": "Reemplaza <br> por saltos de línea Markdown.",
+        "fr": "Remplace <br> par des retours à la ligne Markdown.",
+        "hi": "<br> को Markdown line break से बदलता है।",
+        "ja": "<br> を Markdown の改行に置き換えます。",
+        "pt": "Substitui <br> por quebras de linha Markdown.",
+        "ru": "Заменяет <br> на markdown-эквиваленты переноса строки.",
+        "zh": "将 <br> 替换为 Markdown 换行。"
+      }
+    },
+    {
+      "id": "rule_007_replace_nbsp",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Заменяет &nbsp; на обычный пробел.",
+      "pattern": "&nbsp;",
+      "replacement": " ",
+      "flags": "i",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يستبدل &nbsp; بمسافة عادية.",
+        "de": "Ersetzt &nbsp; durch ein normales Leerzeichen.",
+        "en": "Replaces &nbsp; with a regular space.",
+        "es": "Reemplaza &nbsp; por un espacio normal.",
+        "fr": "Remplace &nbsp; par une espace normale.",
+        "hi": "&nbsp; को सामान्य स्पेस से बदलता है।",
+        "ja": "&nbsp; を通常のスペースに置き換えます。",
+        "pt": "Substitui &nbsp; por um espaço normal.",
+        "ru": "Заменяет &nbsp; на обычный пробел.",
+        "zh": "将 &nbsp; 替换为普通空格。"
+      }
+    },
+    {
+      "id": "rule_008_remove_hidden_unicode",
+      "enabled": true,
+      "type": "remove_unicode_chars",
+      "description": "Удаляет невидимые символы Apple/zero-width.",
+      "chars": [
+        "⠀",
+        "​",
+        "‌",
+        "‍",
+        "﻿"
+      ],
+      "outside_fenced": true,
+      "description_i18n": {
+        "ar": "يزيل المحارف غير المرئية من Apple/zero-width.",
+        "de": "Entfernt unsichtbare Apple-/Zero-Width-Zeichen.",
+        "en": "Removes invisible Apple/zero-width characters.",
+        "es": "Elimina caracteres invisibles de Apple/zero-width.",
+        "fr": "Supprime les caractères invisibles Apple/zero-width.",
+        "hi": "अदृश्य Apple/zero-width अक्षरों को हटाता है।",
+        "ja": "Apple/ゼロ幅の不可視文字を削除します。",
+        "pt": "Remove caracteres invisíveis Apple/zero-width.",
+        "ru": "Удаляет невидимые символы Apple/zero-width.",
+        "zh": "移除 Apple/零宽不可见字符。"
+      }
+    },
+    {
+      "id": "rule_008a_normalize_unicode_spaces",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Нормализует спец-пробелы (NBSP/узкие) в обычный пробел.",
+      "pattern": "[\\u00A0\\u202F\\u2007]",
+      "replacement": " ",
+      "flags": "",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يوحّد المسافات الخاصة Unicode (NBSP/الضيقة) إلى مسافات عادية.",
+        "de": "Normalisiert spezielle Unicode-Leerzeichen (NBSP/schmal) zu normalen Leerzeichen.",
+        "en": "Normalizes special Unicode spaces (NBSP/narrow) to regular spaces.",
+        "es": "Normaliza espacios Unicode especiales (NBSP/estrechos) a espacios normales.",
+        "fr": "Normalise les espaces Unicode spéciaux (NBSP/fins) en espaces normales.",
+        "hi": "विशेष Unicode स्पेस (NBSP/संकीर्ण) को सामान्य स्पेस में नॉर्मलाइज़ करता है।",
+        "ja": "特殊な Unicode 空白（NBSP/狭い空白）を通常のスペースに正規化します。",
+        "pt": "Normaliza espaços Unicode especiais (NBSP/estreitos) para espaços normais.",
+        "ru": "Нормализует спец-пробелы (NBSP/узкие) в обычный пробел.",
+        "zh": "将特殊 Unicode 空格（NBSP/窄空格）规范化为普通空格。"
+      }
+    },
+    {
+      "id": "rule_008b_fix_dangling_emphasis_marker",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Исправляет кривой перенос emphasis вида '** текст.*' -> '**текст.**'.",
+      "pattern": "^(\\s*)\\*\\*\\s+(.+?)\\.\\*(\\s*)$",
+      "replacement": "\\1**\\2.**\\3",
+      "flags": "m",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يصلح تنسيق التأكيد المكسور مثل '** text.*' -> '**text.**'.",
+        "de": "Korrigiert fehlerhafte Hervorhebung wie '** text.*' -> '**text.**'.",
+        "en": "Fixes broken emphasis like '** text.*' -> '**text.**'.",
+        "es": "Corrige énfasis roto como '** texto.*' -> '**texto.**'.",
+        "fr": "Corrige une emphase cassée comme '** texte.*' -> '**texte.**'.",
+        "hi": "'** text.*' -> '**text.**' जैसे टूटे emphasis को ठीक करता है।",
+        "ja": "'** text.*' -> '**text.**' のような壊れた強調を修正します。",
+        "pt": "Corrige ênfase quebrada como '** texto.*' -> '**texto.**'.",
+        "ru": "Исправляет кривой перенос emphasis вида '** текст.*' -> '**текст.**'.",
+        "zh": "修复错误强调格式，例如 '** text.*' -> '**text.**'。"
+      }
+    },
+    {
+      "id": "rule_008c_fix_single_trailing_star_after_bold_open",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Исправляет кривой emphasis вида '** текст*' -> '**текст**'.",
+      "pattern": "^(\\s*)\\*\\*\\s+(.+?)(?<!\\*)\\*(\\s*)$",
+      "replacement": "\\1**\\2**\\3",
+      "flags": "m",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يصلح تنسيق التأكيد المكسور مثل '** text*' -> '**text**'.",
+        "de": "Korrigiert fehlerhafte Hervorhebung wie '** text*' -> '**text**'.",
+        "en": "Fixes broken emphasis like '** text*' -> '**text**'.",
+        "es": "Corrige énfasis roto como '** texto*' -> '**texto**'.",
+        "fr": "Corrige une emphase cassée comme '** texte*' -> '**texte**'.",
+        "hi": "'** text*' -> '**text**' जैसे टूटे emphasis को ठीक करता है।",
+        "ja": "'** text*' -> '**text**' のような壊れた強調を修正します。",
+        "pt": "Corrige ênfase quebrada como '** texto*' -> '**texto**'.",
+        "ru": "Исправляет кривой emphasis вида '** текст*' -> '**текст**'.",
+        "zh": "修复错误强调格式，例如 '** text*' -> '**text**'。"
+      }
+    },
+    {
+      "id": "rule_009_cleanup_inline_span_p",
+      "enabled": true,
+      "type": "regex_replace",
+      "description": "Убирает остаточные span/p c атрибутами, оставляет контент.",
+      "pattern": "<(span|p)\\s+[^>]*>([\\s\\S]*?)</\\1>",
+      "replacement": "\\2",
+      "flags": "is",
+      "outside_fenced": true,
+      "repeat_until_stable": true,
+      "description_i18n": {
+        "ar": "يزيل وسوم span/p المتبقية ذات السمات مع إبقاء المحتوى.",
+        "de": "Entfernt verbleibende span/p-Tags mit Attributen und behält den Inhalt.",
+        "en": "Removes residual span/p tags with attributes and keeps content.",
+        "es": "Elimina etiquetas span/p residuales con atributos y conserva el contenido.",
+        "fr": "Supprime les balises span/p résiduelles avec attributs en conservant le contenu.",
+        "hi": "attributes वाले बचे हुए span/p टैग हटाकर सामग्री रखता है।",
+        "ja": "属性付きの残留 span/p タグを削除し、内容を保持します。",
+        "pt": "Remove tags span/p residuais com atributos e mantém o conteúdo.",
+        "ru": "Убирает остаточные span/p c атрибутами, оставляет контент.",
+        "zh": "移除带属性的残留 span/p 标签并保留内容。"
+      }
+    },
+    {
+      "id": "rule_010_wrap_code_blocks",
+      "enabled": true,
+      "type": "wrap_code_like_blocks",
+      "description": "Оборачивает code-like блоки вне fenced markdown в ```...```.",
+      "outside_fenced": true,
+      "min_block_lines": 2,
+      "description_i18n": {
+        "ar": "يلف الكتل الشبيهة بالكود خارج fenced Markdown بـ ```...```.",
+        "de": "Umschließt code-ähnliche Blöcke außerhalb von fenced Markdown mit ```...```.",
+        "en": "Wraps code-like blocks outside fenced Markdown with ```...```.",
+        "es": "Envuelve bloques tipo código fuera de fenced Markdown con ```...```.",
+        "fr": "Encadre les blocs de type code hors fenced Markdown avec ```...```.",
+        "hi": "fenced Markdown के बाहर code-like ब्लॉक को ```...``` में लपेटता है।",
+        "ja": "fenced Markdown 外のコード風ブロックを ```...``` で囲みます。",
+        "pt": "Envolve blocos parecidos com código fora de fenced Markdown com ```...```.",
+        "ru": "Оборачивает code-like блоки вне fenced markdown в ```...```.",
+        "zh": "将 fenced Markdown 之外的类代码块包裹为 ```...```。"
+      }
+    }
+  ]
+}
